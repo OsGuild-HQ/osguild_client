@@ -1,0 +1,158 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+  padding-top: 80px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 2.75fr 1fr 1fr 1fr 1.75fr;
+  row-gap: 48px;
+}
+
+.brand p {
+  margin-top: 26px;
+  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+
+.colTitle {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.col ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.col a {
+  font-size: 16px;
+  line-height: 1.4;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.col a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.newsletterBody {
+  margin-top: 20px;
+  max-width: 280px;
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.65;
+}
+
+.field {
+  display: flex;
+  width: 280px;
+  max-width: 100%;
+  height: 48px;
+  margin-top: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--r-btn);
+  overflow: hidden;
+}
+
+.field:focus-within {
+  border-color: var(--light);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: 15px;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.field input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.field button {
+  width: 48px;
+  flex: none;
+  font-size: 18px;
+  color: var(--white);
+  background: var(--forest);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.field button:hover {
+  background: #00552e;
+}
+
+.formMessage {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--tint);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 96px;
+  padding-block: 22px 40px;
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bottom a:hover {
+  color: var(--white);
+}
+
+@media (max-width: 1023px) {
+  .top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .brand,
+  .newsletter {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .footer {
+    padding-top: 64px;
+  }
+
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+
+  .field {
+    width: 100%;
+  }
+
+  .bottom {
+    flex-direction: column;
+    margin-top: 64px;
+  }
+}

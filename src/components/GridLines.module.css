@@ -1,0 +1,32 @@
+.grid {
+  --gl-cell: 120px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* One line in the middle of each tile; tiles centred horizontally so a line
+     always falls on the page's centre axis, and offset half a cell vertically
+     so lines sit at multiples of the cell from the section's top edge. */
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      var(--gl-color) calc(50% - 0.5px),
+      var(--gl-color) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      var(--gl-color) calc(50% - 0.5px),
+      var(--gl-color) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  background-size: var(--gl-cell) var(--gl-cell);
+  background-position: center calc(var(--gl-cell) / -2);
+}
+
+@media (max-width: 639px) {
+  .grid {
+    --gl-cell: 65px;
+  }
+}

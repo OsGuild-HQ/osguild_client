@@ -1,0 +1,229 @@
+.pathway {
+  background: var(--paper);
+  color: var(--text);
+  padding-block: var(--section-pad) 96px;
+}
+
+.track {
+  position: relative;
+  padding-top: 110px;
+}
+
+.branch {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 110px;
+  overflow: visible;
+}
+
+.branch path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.main {
+  stroke: #9aa39b;
+  stroke-width: 2;
+}
+
+.feature {
+  stroke: var(--guild-green);
+  stroke-width: 3;
+}
+
+/* Merge point on the main branch (x = 1170 / 1200). */
+.merge {
+  position: absolute;
+  left: 97.5%;
+  top: 20px;
+  width: 25px;
+  height: 25px;
+  margin: -12.5px 0 0 -12.5px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 3px solid var(--ink);
+}
+
+.branchLabel,
+.mergedLabel,
+.weekNo,
+.next,
+.mergeMobileLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.branchLabel,
+.mergedLabel,
+.mergeMobileLabel {
+  position: absolute;
+  color: var(--forest);
+}
+
+.branchLabel {
+  left: 7%;
+  top: 54px;
+}
+
+.mergedLabel {
+  right: 4.33%;
+  top: -20px;
+}
+
+/* Columns line up with the branch nodes: 50px inset, 2% gaps (of a 1200px track). */
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 2%;
+  margin-left: 4.1667%;
+}
+
+.week {
+  position: relative;
+}
+
+/* Node on the green branch, 30px above each column. */
+.week::before {
+  content: '';
+  position: absolute;
+  left: -0.5px;
+  top: -40.5px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--guild-green);
+}
+
+.weekNo {
+  color: rgba(30, 30, 30, 0.68);
+}
+
+.weekTitle {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 1rem + 0.5vw, 26px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.weekBody {
+  margin-top: 14px;
+  max-width: 180px;
+  font-size: 15px;
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+.mergeMobile {
+  display: none;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 80px;
+}
+
+.next {
+  color: rgba(30, 30, 30, 0.68);
+}
+
+/* Vertical timeline */
+@media (max-width: 899px) {
+  .track {
+    padding-top: 0;
+  }
+
+  .branch,
+  .merge,
+  .branchLabel,
+  .mergedLabel {
+    display: none;
+  }
+
+  .weeks {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    margin-left: 0;
+    padding-left: 52px;
+  }
+
+  /* Green branch running down the left */
+  .weeks::before {
+    content: '';
+    position: absolute;
+    left: 22.5px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--guild-green);
+  }
+
+  .week::before {
+    left: -40px;
+    top: -3px;
+  }
+
+  .weekTitle {
+    margin-top: 8px;
+  }
+
+  .weekBody {
+    margin-top: 8px;
+    max-width: 420px;
+    font-size: 14px;
+  }
+
+  .mergeMobile {
+    position: relative;
+    display: block;
+    height: 64px;
+  }
+
+  .mergeMobile svg {
+    position: absolute;
+    left: 22.5px;
+    top: 0;
+  }
+
+  .mergeMobile path {
+    fill: none;
+    stroke: var(--guild-green);
+    stroke-width: 3;
+  }
+
+  .mergeMobileDot {
+    position: absolute;
+    left: 51px;
+    top: 34px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--lime);
+    border: 3px solid var(--ink);
+  }
+
+  .mergeMobileLabel {
+    left: 90px;
+    top: 41px;
+  }
+
+  .cta {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 639px) {
+  .cta > a {
+    width: 100%;
+  }
+}

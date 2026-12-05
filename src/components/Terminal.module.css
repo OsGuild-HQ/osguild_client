@@ -1,0 +1,74 @@
+.window {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-window);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  --term-fs: 15px;
+  --term-pad: 18px 20px;
+}
+
+.chrome {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.title {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.inset {
+  background: var(--ink);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-inset);
+  --term-fs: 13px;
+  --term-pad: 16px 18px;
+}
+
+.body {
+  margin: 0;
+  padding: var(--term-pad);
+  font-family: var(--font-mono);
+  font-size: var(--term-fs);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: pre;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.line {
+  display: block;
+}
+
+.green {
+  color: var(--light);
+}
+
+.lime {
+  color: var(--lime);
+}
+
+@media (max-width: 639px) {
+  .window {
+    --term-fs: 11.5px;
+  }
+
+  .inset {
+    --term-fs: 12px;
+  }
+}
