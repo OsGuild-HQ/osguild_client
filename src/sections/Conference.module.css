@@ -1,0 +1,92 @@
+.conference {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  padding-block: 110px 90px;
+  /* Glow starts at Light green, not lime: lime stays a small accent. */
+  background: radial-gradient(
+    130% 90% at 50% 118%,
+    var(--light) 0%,
+    var(--guild-green) 22%,
+    var(--deep-forest) 54%,
+    var(--ink) 82%
+  );
+}
+
+.oSquare {
+  position: absolute;
+  left: calc(50% + 280px);
+  top: 60px;
+  width: 360px;
+}
+
+.oDot {
+  position: absolute;
+  left: calc(50% + 516px);
+  top: 430px;
+  width: 104px;
+}
+
+.title {
+  margin-top: 26px;
+  font-weight: 500;
+}
+
+.logo {
+  display: flex;
+  width: max-content;
+}
+
+.year {
+  display: block;
+  margin-top: 12px;
+  margin-left: -0.04em;
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--tint);
+}
+
+.body {
+  margin-top: 36px;
+  max-width: 520px;
+  font-size: clamp(17px, 0.95rem + 0.2vw, 19px);
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+@media (max-width: 1023px) {
+  .oSquare {
+    left: auto;
+    right: -24px;
+    top: 32px;
+    width: 200px;
+    opacity: 0.45;
+  }
+
+  .oDot {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .conference {
+    padding-block: 72px 64px;
+  }
+
+  .oSquare {
+    width: 140px;
+  }
+
+  .ctas > a {
+    width: 100%;
+  }
+}

@@ -1,0 +1,51 @@
+/* OSGuild identity tokens — mostly neutral, one green scale, lime as a ≤5% accent. */
+:root {
+  /* Neutrals */
+  --ink: #050b06;
+  --panel: #0a140c;
+  --stone: #eeece7;
+  --paper: #f6f5f1;
+  --text: #1e1e1e;
+  --white: #ffffff;
+
+  /* Green scale */
+  --deep-forest: #0b2410;
+  --forest: #006838;
+  --guild-green: #199444;
+  --light: #5fcb7e;
+  --tint: #b8ebc5;
+
+  /* Accent — keep to ≤5% of any layout */
+  --lime: #c6f432;
+
+  /* Data-viz empties */
+  --graph-empty-dark: #132019;
+  --graph-empty-light: #dad7ce;
+
+  /* Type */
+  --font-display: 'Stack Sans Notch', system-ui, sans-serif;
+  --font-text: 'Stack Sans Text', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fs-hero: clamp(64px, 3.2rem + 5.6vw, 132px);
+  --fs-display: clamp(56px, 2.8rem + 3.3vw, 96px);
+  --fs-closing: clamp(44px, 2rem + 3.1vw, 80px);
+  --fs-h2: clamp(40px, 2rem + 1.8vw, 64px);
+  --fs-h3: clamp(32px, 1.6rem + 1.1vw, 44px);
+  --fs-lede: clamp(17px, 0.95rem + 0.4vw, 22px);
+  --fs-body-lg: clamp(17px, 0.95rem + 0.25vw, 20px);
+
+  /* Layout */
+  --gutter: clamp(20px, 8.33vw, 120px);
+  --content-max: 1200px;
+  --section-pad: clamp(64px, 7.8vw, 112px);
+
+  --r-card: 6px;
+  --r-btn: 8px;
+  --r-inset: 10px;
+  --r-window: 12px;
+
+  /* Lines on dark / light */
+  --line-dark: rgba(255, 255, 255, 0.12);
+  --line-light: rgba(30, 30, 30, 0.1);
+}
